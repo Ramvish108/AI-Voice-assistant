@@ -1,0 +1,19 @@
+@"
+# Python / env
+venv/
+.env
+*.env
+__pycache__/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Node etc if present
+node_modules/
+
+# sensitive or local files
+voice.txt
+voice-assistant-backup/
+"@ > .gitignore
