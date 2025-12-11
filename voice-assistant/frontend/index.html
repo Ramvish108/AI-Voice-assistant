@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aiden - AI Voice Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+<body data-theme="dark">
+    <div class="app-container">
+        <!-- Animated Background -->
+        <div class="bg-grid"></div>
+        <div class="floating-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <!-- Main App -->
+        <div class="app">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-top">
+                    <div class="logo-container animate__animated animate__fadeInDown">
+                        <div class="logo-icon">
+                            <i class="fas fa-brain"></i>
+                            <div class="logo-pulse"></div>
+                        </div>
+                        <div class="logo-text">
+                            <h1>Aiden<span class="logo-beta">AI</span></h1>
+                            <p class="logo-subtitle">Intelligent Voice Assistant</p>
+                        </div>
+                    </div>
+
+                    <div class="header-right">
+                        <div class="status-container">
+                            <div class="status-indicator">
+                                <div class="status-glow"></div>
+                                <span class="status-dot" id="status-dot"></span>
+                                <span class="status-text" id="status-text">Ready</span>
+                            </div>
+                            <div class="connection-stats">
+                                <span class="stat"><i class="fas fa-signal"></i> <span id="latency">--ms</span></span>
+                                <span class="stat"><i class="fas fa-bolt"></i> <span id="model-indicator">Offline</span></span>
+                            </div>
+                        </div>
+
+                        <div class="theme-toggle">
+                            <button class="theme-btn" id="theme-toggle-btn">
+                                <i class="fas fa-moon"></i>
+                                <i class="fas fa-sun"></i>
+                                <span class="theme-slider"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-bottom">
+                    <div class="ai-progress">
+                        <div class="progress-label">
+                            <span>Backend Status</span>
+                            <span id="backend-status" class="status-badge">Checking...</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="ai-progress"></div>
+                            <div class="progress-glow"></div>
+                        </div>
+                        <div class="progress-model">
+                            <span id="backend-model">Model: Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Left Column: Chat Section -->
+                <section class="chat-section">
+                    <div class="chat-header">
+                        <h2><i class="fas fa-comments"></i> Conversation</h2>
+                        <div class="chat-controls">
+                            <button class="icon-btn" id="clear-chat" title="Clear Chat">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="icon-btn" id="toggle-apps" title="Show Apps">
+                                <i class="fas fa-grid"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Messages will be inserted here -->
+                        </div>
+
+                        <!-- Typing Indicator -->
+                        <div class="typing-indicator" id="typing-indicator">
+                            <div class="typing-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span>Aiden is thinking...</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Column: Control Section -->
+                <section class="control-section">
+                    <!-- Voice Control Card -->
+                    <div class="voice-control-card">
+                        <div class="control-header">
+                            <h3><i class="fas fa-microphone"></i> Voice Control</h3>
+                            <div class="voice-visualizer" id="voice-visualizer">
+                                <div class="visualizer-bar"></div>
+                                <div class="visualizer-bar"></div>
+                                <div class="visualizer-bar"></div>
+                                <div class="visualizer-bar"></div>
+                                <div class="visualizer-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="control-buttons">
+                            <button class="control-btn primary-btn" id="mic-button">
+                                <div class="btn-glow"></div>
+                                <i class="fas fa-microphone"></i>
+                                <span>Start Listening</span>
+                                <div class="btn-pulse"></div>
+                            </button>
+
+                            <div class="secondary-controls">
+                                <button class="control-btn secondary-btn" id="stop-button" disabled>
+                                    <i class="fas fa-stop"></i>
+                                    <span>Stop</span>
+                                </button>
+                                <button class="control-btn secondary-btn" id="stop-voice-button" disabled>
+                                    <i class="fas fa-volume-mute"></i>
+                                    <span>Mute</span>
+                                </button>
+                                <button class="control-btn secondary-btn" id="repeat-button">
+                                    <i class="fas fa-redo"></i>
+                                    <span>Repeat</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hint-section">
+                            <p class="hint-title">Try saying:</p>
+                            <div class="hint-chips">
+                                <span class="hint-chip" onclick="window.aiden.processUserInput('Open Chrome')">"Open Chrome"</span>
+                                <span class="hint-chip" onclick="window.aiden.processUserInput('Calculator')">"Calculator"</span>
+                                <span class="hint-chip" onclick="window.aiden.processUserInput('File Explorer')">"File Explorer"</span>
+                                <span class="hint-chip" onclick="window.aiden.processUserInput('What is the time?')">"What's the time?"</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Apps Card -->
+                    <div class="apps-card" id="apps-card">
+                        <h3><i class="fas fa-rocket"></i> Quick Apps</h3>
+                        <div class="apps-grid">
+                            <button class="app-btn" data-app="chrome">
+                                <i class="fab fa-chrome"></i>
+                                <span>Chrome</span>
+                            </button>
+                            <button class="app-btn" data-app="calculator">
+                                <i class="fas fa-calculator"></i>
+                                <span>Calculator</span>
+                            </button>
+                            <button class="app-btn" data-app="explorer">
+                                <i class="fas fa-folder"></i>
+                                <span>Explorer</span>
+                            </button>
+                            <button class="app-btn" data-app="word">
+                                <i class="fas fa-file-word"></i>
+                                <span>Word</span>
+                            </button>
+                            <button class="app-btn" data-app="excel">
+                                <i class="fas fa-file-excel"></i>
+                                <span>Excel</span>
+                            </button>
+                            <button class="app-btn" data-app="youtube">
+                                <i class="fab fa-youtube"></i>
+                                <span>YouTube</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Confirmation Dialog -->
+                    <div class="confirm-dialog" id="confirm-dialog">
+                        <div class="confirm-content">
+                            <i class="fas fa-question-circle"></i>
+                            <p id="confirm-message">Do you want to open this application?</p>
+                            <div class="confirm-buttons">
+                                <button class="confirm-btn confirm-yes" id="confirm-yes">Yes</button>
+                                <button class="confirm-btn confirm-no" id="confirm-no">No</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Real-time Info Boxes -->
+            <div class="realtime-boxes-container">
+                <div class="realtime-boxes">
+                    <!-- Time Box -->
+                    <div class="realtime-box time-box">
+                        <div class="box-header">
+                            <i class="fas fa-clock"></i>
+                            <h4>Time</h4>
+                        </div>
+                        <div class="box-content">
+                            <div class="box-value" id="current-time">--:--:--</div>
+                            <div class="box-label" id="current-date">-- --- --</div>
+                        </div>
+                        <button class="box-action" onclick="window.aiden.processUserInput('What time is it?')">
+                            <i class="fas fa-microphone"></i> Ask
+                        </button>
+                    </div>
+
+                    <!-- Weather Box -->
+                    <div class="realtime-box weather-box">
+                        <div class="box-header">
+                            <i class="fas fa-cloud-sun"></i>
+                            <h4>Weather</h4>
+                        </div>
+                        <div class="box-content">
+                            <div class="box-value" id="weather-temp">--°C</div>
+                            <div class="box-label" id="weather-desc">Loading...</div>
+                            <div class="box-sublabel" id="weather-location">--</div>
+                        </div>
+                        <button class="box-action" onclick="window.aiden.processUserInput('What is the weather?')">
+                            <i class="fas fa-microphone"></i> Ask
+                        </button>
+                    </div>
+
+                    <!-- System Box -->
+                    <div class="realtime-box system-box">
+                        <div class="box-header">
+                            <i class="fas fa-desktop"></i>
+                            <h4>System</h4>
+                        </div>
+                        <div class="box-content">
+                            <div class="box-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="cpu-usage">--%</div>
+                                    <div class="stat-label">CPU</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="memory-usage">--%</div>
+                                    <div class="stat-label">RAM</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="disk-usage">--%</div>
+                                    <div class="stat-label">Disk</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="box-action" onclick="window.aiden.processUserInput('System status')">
+                            <i class="fas fa-microphone"></i> Ask
+                        </button>
+                    </div>
+
+                    <!-- Quick Actions Box -->
+                    <div class="realtime-box actions-box">
+                        <div class="box-header">
+                            <i class="fas fa-bolt"></i>
+                            <h4>Quick Actions</h4>
+                        </div>
+                        <div class="box-content">
+                            <div class="quick-actions-grid">
+                                <button class="quick-action-btn" onclick="window.aiden.processUserInput('Tell me a joke')">
+                                    <i class="fas fa-laugh"></i>
+                                    <span>Joke</span>
+                                </button>
+                                <button class="quick-action-btn" onclick="window.aiden.processUserInput('Tell me a fact')">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Fact</span>
+                                </button>
+                                <button class="quick-action-btn" onclick="window.aiden.processUserInput('Inspirational quote')">
+                                    <i class="fas fa-quote-right"></i>
+                                    <span>Quote</span>
+                                </button>
+                                <button class="quick-action-btn" onclick="window.aiden.getNews()">
+                                    <i class="fas fa-newspaper"></i>
+                                    <span>News</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-info">
+                        <div class="footer-stats">
+                            <span><i class="fas fa-microphone"></i> <span id="command-count">0</span> commands</span>
+                            <span><i class="fas fa-clock"></i> <span id="uptime">00:00:00</span> uptime</span>
+                            <span><i class="fas fa-server"></i> <span id="model-name">Offline</span></span>
+                        </div>
+                    </div>
+                    <div class="footer-warning">
+                        <i class="fas fa-info-circle"></i>
+                        Ensure backend is running: <code>python app.py</code>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container" id="toast-container"></div>
+    </div>
+
+    <script src="./scripts.js"></script>
+</body>
+</html>
